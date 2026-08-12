@@ -1,0 +1,8 @@
+# macOS
+.DS_Store
+
+# Local tooling / editor state — not part of the site
+.claude/
+
+# Pre-rewrite copies of the original site and résumé, kept locally only
+_backup_original/

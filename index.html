@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#05060a">
+
+  <title>Darshan Anghan — iOS Developer | Swift, SwiftUI, UIKit, ARKit</title>
+  <meta name="description"
+    content="iOS Developer shipping production apps since January 2024 — 14+ delivered, including 5+ end-to-end App Store launches. Swift, Objective-C, UIKit, SwiftUI, ARKit, VoIP and real-time systems.">
+  <meta name="author" content="Darshan Anghan">
+  <!-- Once the live URL is known, add:
+       <link rel="canonical" href="https://<user>.github.io/">
+       and restore "url" in the JSON-LD below. A canonical pointing at a domain
+       you don't own tells search engines the real page lives elsewhere. -->
+
+  <!-- Open Graph / social -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Darshan Anghan — iOS Developer">
+  <meta property="og:description"
+    content="14+ production iOS apps shipped. Swift, SwiftUI, UIKit, Objective-C, ARKit, VoIP. 35% faster execution, 60% fewer crashes on a 100,000+ user app.">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- Inline SVG favicon: terminal prompt in Swift orange -->
+  <link rel="icon"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2305060a'/%3E%3Cpath d='M14 22l10 10-10 10' stroke='%23ff5b2e' stroke-width='6' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3Cpath d='M34 42h16' stroke='%234ff0a5' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://is1-ssl.mzstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap"
+    rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Darshan Anghan",
+    "jobTitle": "iOS Developer",
+    "email": "mailto:darshan535347@gmail.com",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Surat",
+      "addressRegion": "Gujarat",
+      "postalCode": "394101",
+      "addressCountry": "IN"
+    },
+    "sameAs": ["https://www.linkedin.com/in/darshan-anghan4442"],
+    "alumniOf": {
+      "@type": "CollegeOrUniversity",
+      "name": "GH Patel College of Engineering and Technology"
+    },
+    "hasOccupation": {
+      "@type": "Occupation",
+      "name": "iOS Developer",
+      "startDate": "2024-01-01"
+    },
+    "knowsAbout": ["Swift", "Objective-C", "UIKit", "SwiftUI", "ARKit", "RealityKit",
+      "Firebase", "VoIP", "CallKit", "PushKit", "MVVM", "Clean Architecture"]
+  }
+  </script>
+</head>
+
+<body class="is-booting">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Boot sequence -->
+  <div class="boot" id="boot" role="status" aria-live="polite" aria-label="Loading">
+    <div class="boot__inner">
+      <div id="bootLog"></div>
+      <div class="boot__bar"><span id="bootBar"></span></div>
+    </div>
+  </div>
+
+  <!-- Ambient layers -->
+  <div class="fx fx--grid" aria-hidden="true"></div>
+  <div class="fx fx--scan" aria-hidden="true"></div>
+  <div class="fx fx--vig" aria-hidden="true"></div>
+
+  <!-- Nav -->
+  <header class="nav">
+    <div class="nav__in wrap">
+      <a class="nav__logo" href="#top">darshan<em>@</em>ios<em>:~$</em></a>
+      <nav class="nav__links" aria-label="Sections">
+        <a href="#about">about</a>
+        <a href="#stack">stack</a>
+        <a href="#work">work</a>
+        <a href="#apps">apps</a>
+        <a href="#education">education</a>
+        <a href="#contact">contact</a>
+      </nav>
+      <button class="nav__cta" id="cmdkOpen" type="button" aria-haspopup="dialog">
+        <span>Jump to</span><kbd>⌘K</kbd>
+      </button>
+      <div class="nav__prog" id="prog" aria-hidden="true"></div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ===================== HERO ===================== -->
+    <section class="hero" id="top">
+      <canvas class="hero__canvas" id="gl" aria-hidden="true"></canvas>
+
+      <div class="hero__in wrap">
+        <div class="hero__grid">
+          <div class="hero__copy">
+            <p class="hero__kicker veil" style="--d:0ms">
+              <span class="dot" aria-hidden="true"></span>
+              Open to iOS roles — Surat, IN / Remote
+            </p>
+
+            <h1 class="hero__title veil" style="--d:60ms">
+              <span>Darshan</span>
+              <span class="t2"><b>Anghan</b>.</span>
+            </h1>
+
+            <p class="hero__role veil" style="--d:120ms">
+              <span class="c">//</span> <span class="k">let</span> role =
+              <span class="s">"iOS Developer"</span>
+            </p>
+
+            <p class="hero__desc veil" style="--d:180ms">
+              I ship production iOS apps end to end — <strong>14+ delivered</strong>,
+              <strong>5+ App Store launches</strong> owned from requirements through
+              release. Swift and Objective-C, UIKit and SwiftUI, real-time systems
+              and AR.
+            </p>
+
+            <div class="hero__actions veil" style="--d:240ms">
+              <a class="btn btn--primary" href="#apps">View shipped apps</a>
+              <a class="btn btn--ghost" href="DARSHAN_RESUME.pdf" download>Download résumé</a>
+            </div>
+
+            <p class="hero__meta veil" style="--d:300ms">
+              <span><a href="mailto:darshan535347@gmail.com">darshan535347@gmail.com</a></span>
+              <span><a href="https://www.linkedin.com/in/darshan-anghan4442" target="_blank"
+                  rel="noopener">linkedin ↗</a></span>
+              <span>Surat, Gujarat, India</span>
+            </p>
+          </div>
+
+          <!-- Live readout -->
+          <div class="hero__term veil" style="--d:360ms">
+            <div class="term">
+              <div class="term__bar">
+                <span class="term__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="term__name">app-store — status</span>
+                <span class="term__tag" id="liveTag" data-state="stale">
+                  <i aria-hidden="true"></i><span id="liveTagText">cached</span>
+                </span>
+              </div>
+              <div class="term__body">
+                <dl class="kv">
+                  <dt>experience</dt>
+                  <dd><span data-exp="ym">2 yrs</span>
+                    <span class="u">since Jan 2024</span></dd>
+                  <dt>apps shipped</dt>
+                  <dd><span class="n">14+</span> <span class="u">production builds</span></dd>
+                  <dt>store launches</dt>
+                  <dd><span class="n">5+</span> <span class="u">end-to-end, from scratch</span></dd>
+                  <dt>live listings</dt>
+                  <dd><span id="liveCount">—</span> <span class="u">tracked on this page</span></dd>
+                  <dt>languages</dt>
+                  <dd>Swift <span class="u">·</span> Objective-C</dd>
+                  <dt>ui</dt>
+                  <dd>UIKit <span class="u">·</span> SwiftUI</dd>
+                  <dt>realtime</dt>
+                  <dd>VoIP <span class="u">·</span> CallKit <span class="u">·</span> PushKit</dd>
+                  <dt>ar</dt>
+                  <dd>ARKit <span class="u">·</span> RealityKit</dd>
+                  <dt>status</dt>
+                  <dd><span class="ok">available for work</span></dd>
+                </dl>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <p class="scroll-cue veil" style="--d:520ms" aria-hidden="true">scroll</p>
+    </section>
+
+    <!-- ===================== ABOUT ===================== -->
+    <section class="sec" id="about">
+      <div class="wrap">
+        <div class="sec__head rise">
+          <p class="eyebrow">01 — Summary</p>
+          <h2 class="sec__title">Who&rsquo;s <em>building</em></h2>
+        </div>
+
+        <div class="stats rise" style="--d:60ms">
+          <div class="stat">
+            <p class="stat__num" data-count="2" data-decimals="1" data-exp="count"></p>
+            <p class="stat__lbl">Years professional</p>
+          </div>
+          <div class="stat">
+            <p class="stat__num" data-count="14"><u>+</u></p>
+            <p class="stat__lbl">Apps delivered</p>
+          </div>
+          <div class="stat">
+            <p class="stat__num" data-count="5"><u>+</u></p>
+            <p class="stat__lbl">Store launches</p>
+          </div>
+          <div class="stat">
+            <p class="stat__num" data-count="100" data-suffix="K"><u>+</u></p>
+            <p class="stat__lbl">Active users served</p>
+          </div>
+          <div class="stat">
+            <p class="stat__num" data-count="35"><u>%</u></p>
+            <p class="stat__lbl">Faster execution</p>
+          </div>
+          <div class="stat">
+            <p class="stat__num" data-count="60"><u>%</u></p>
+            <p class="stat__lbl">Fewer crashes</p>
+          </div>
+        </div>
+
+        <div class="term rise" style="--d:120ms; margin-top: 26px;">
+          <div class="term__bar">
+            <span class="term__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="term__name">Developer.swift</span>
+          </div>
+          <div class="term__body">
+            <div class="code">
+              <span class="ln"><span class="cm">// <span data-exp="dec">2</span> years of requirements → App Store releases.</span></span>
+              <span class="ln"><span class="kw">struct</span> <span class="ty">Darshan</span>: <span class="ty">iOSDeveloper</span> {</span>
+              <span class="ln">    <span class="kw">let</span> languages = [<span class="st">"Swift"</span>, <span class="st">"Objective-C"</span>]</span>
+              <span class="ln">    <span class="kw">let</span> ui        = [<span class="st">"UIKit"</span>, <span class="st">"SwiftUI"</span>]</span>
+              <span class="ln">    <span class="kw">let</span> patterns  = [<span class="st">"MVVM"</span>, <span class="st">"Clean Arch"</span>]</span>
+              <span class="ln">    <span class="kw">let</span> shipped   = <span class="nu">14</span>  <span class="cm">// 5+ from scratch</span></span>
+              <span class="ln"> </span>
+              <span class="ln">    <span class="cm">/// Measured on a 100,000+ user app.</span></span>
+              <span class="ln">    <span class="kw">func</span> <span class="fn">optimize</span>(_ app: <span class="kw">inout</span> <span class="ty">App</span>) {</span>
+              <span class="ln">        app.executionSpeed <span class="kw">*=</span> <span class="nu">1.35</span>  <span class="cm">// 35% faster</span></span>
+              <span class="ln">        app.crashRate      <span class="kw">*=</span> <span class="nu">0.40</span>  <span class="cm">// 60% fewer</span></span>
+              <span class="ln">    }</span>
+              <span class="ln">}</span>
+            </div>
+          </div>
+        </div>
+
+        <p class="sec__sub rise" style="--d:180ms; margin-top: 26px;">
+          iOS Developer with <span data-exp="dec">2</span> years of professional
+          experience and 14+ production
+          applications delivered, including 5+ end-to-end App Store launches. Skilled
+          in Swift, Objective-C, UIKit and SwiftUI, with proven expertise in scalable
+          architecture, real-time systems (VoIP, chat, live updates) and augmented
+          reality. Strong track record of owning the full development lifecycle from
+          requirements through App Store release.
+        </p>
+      </div>
+    </section>
+
+    <!-- ===================== STACK ===================== -->
+    <section class="sec" id="stack">
+      <div class="wrap">
+        <div class="sec__head rise">
+          <p class="eyebrow">02 — Technical skills</p>
+          <h2 class="sec__title">The <em>stack</em></h2>
+          <p class="sec__sub">Everything below is in production, not on a reading list.</p>
+        </div>
+
+        <div class="skills">
+          <div class="skill rise">
+            <div class="skill__top">
+              <span class="skill__idx">01</span>
+              <h3 class="skill__name">Languages &amp; Frameworks</h3>
+            </div>
+            <div class="tags">
+              <span>Swift</span><span>Objective-C</span><span>UIKit</span><span>SwiftUI</span>
+            </div>
+          </div>
+
+          <div class="skill rise" style="--d:60ms">
+            <div class="skill__top">
+              <span class="skill__idx">02</span>
+              <h3 class="skill__name">Architecture</h3>
+            </div>
+            <div class="tags">
+              <span>MVVM</span><span>MVC</span><span>Clean Architecture</span>
+            </div>
+          </div>
+
+          <div class="skill rise" style="--d:120ms">
+            <div class="skill__top">
+              <span class="skill__idx">03</span>
+              <h3 class="skill__name">Backend &amp; Data</h3>
+            </div>
+            <div class="tags">
+              <span>Firebase Auth</span><span>Firestore</span><span>FCM</span>
+              <span>Crashlytics</span><span>Supabase</span><span>REST</span><span>GraphQL</span>
+            </div>
+          </div>
+
+          <div class="skill rise" style="--d:180ms">
+            <div class="skill__top">
+              <span class="skill__idx">04</span>
+              <h3 class="skill__name">Real-Time Communication</h3>
+            </div>
+            <div class="tags">
+              <span>VoIP</span><span>CallKit</span><span>PushKit</span>
+              <span>Twilio</span><span>GetStream</span>
+            </div>
+          </div>
+
+          <div class="skill rise" style="--d:240ms">
+            <div class="skill__top">
+              <span class="skill__idx">05</span>
+              <h3 class="skill__name">Augmented Reality &amp; Vision</h3>
+            </div>
+            <div class="tags">
+              <span>ARKit</span><span>RealityKit</span>
+              <span>Google MediaPipe</span><span>VisionKit</span>
+            </div>
+          </div>
+
+          <div class="skill rise" style="--d:300ms">
+            <div class="skill__top">
+              <span class="skill__idx">06</span>
+              <h3 class="skill__name">Media &amp; Graphics</h3>
+            </div>
+            <div class="tags">
+              <span>Core Animation</span><span>Core Graphics</span><span>AVFoundation</span>
+            </div>
+          </div>
+
+          <div class="skill rise" style="--d:360ms">
+            <div class="skill__top">
+              <span class="skill__idx">07</span>
+              <h3 class="skill__name">Monetization</h3>
+            </div>
+            <div class="tags"><span>In-App Purchases</span><span>RevenueCat</span></div>
+          </div>
+
+          <div class="skill rise" style="--d:420ms">
+            <div class="skill__top">
+              <span class="skill__idx">08</span>
+              <h3 class="skill__name">Integrations</h3>
+            </div>
+            <div class="tags">
+              <span>Unity Game Engine</span><span>Zoho Mobilisten</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== WORK ===================== -->
+    <section class="sec" id="work">
+      <div class="wrap">
+        <div class="sec__head rise">
+          <p class="eyebrow">03 — Professional experience</p>
+          <h2 class="sec__title">git <em>log --author=darshan</em></h2>
+        </div>
+
+        <div class="log">
+          <article class="job rise">
+            <div class="job__meta">
+              <span class="job__hash">a1f4c2e</span>
+              <span>Aug 2025 → present</span>
+              <span class="job__now">current</span>
+            </div>
+            <h3 class="job__title">iOS Developer</h3>
+            <p class="job__co"><b>StudioKrew</b> · Remote</p>
+            <ul class="bullets">
+              <li>Integrate <b>Unity frameworks</b> into existing iOS applications,
+                resolving dependency conflicts and ensuring stable build and deployment
+                pipelines.</li>
+              <li>Customize and integrate <b>Zoho Mobilisten</b> for in-app customer
+                support, aligning UI and user workflows with product requirements.</li>
+              <li>Run R&amp;D on real-time <b>human movement tracking</b> from the device
+                camera, using <b>Google MediaPipe</b> and <b>VisionKit</b> for on-device
+                pose and hand-landmark detection.</li>
+              <li>Measure <b>punch distance</b> from the camera feed, tuning the tracking
+                pipeline for <b>low latency and high FPS</b> on device.</li>
+              <li>Prototype a <b>Fruit Ninja-style game</b> driven entirely by the user&rsquo;s
+                hand movement, mapping tracked hand landmarks to in-game slice gestures.</li>
+              <li>Collaborate with cross-platform teams to maintain performance,
+                stability and App Store compliance.</li>
+            </ul>
+          </article>
+
+          <article class="job job--past rise" style="--d:80ms">
+            <div class="job__meta">
+              <span class="job__hash">7d0b93a</span>
+              <span>Jan 2024 → Jul 2025</span>
+            </div>
+            <h3 class="job__title">iOS Developer</h3>
+            <p class="job__co"><b>UNIKWORK</b> · Surat, India</p>
+            <ul class="bullets">
+              <li>Designed, developed and shipped <b>12+ production iOS applications</b>,
+                including 5–6 built completely from scratch, owning the full development
+                lifecycle from requirements to App Store release.</li>
+              <li>Built high-performance iOS applications using Swift, Objective-C,
+                UIKit and SwiftUI, following clean and scalable architecture patterns.</li>
+              <li>Implemented <b>MVVM, MVC and Clean Architecture</b>, improving code
+                maintainability, testability and long-term scalability.</li>
+              <li>Optimized memory usage and app performance, achieving
+                <b>35% faster execution</b> and a <b>60% reduction in crash rates</b>.</li>
+              <li>Developed real-time features including chat, push notifications and
+                live updates using <b>Firebase</b> (Auth, Firestore, FCM, Crashlytics).</li>
+              <li>Integrated <b>Twilio</b> and <b>GetStream</b> for real-time audio/video
+                calling, messaging and VoIP communication.</li>
+              <li>Implemented <b>CallKit</b> and <b>PushKit</b> to support VoIP push
+                notifications and seamless incoming-call experiences.</li>
+              <li>Built immersive augmented reality experiences using <b>ARKit</b> and
+                <b>RealityKit</b>.</li>
+              <li>Integrated RESTful APIs and GraphQL services for efficient, secure and
+                reliable backend communication.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== APPS ===================== -->
+    <section class="sec" id="apps">
+      <div class="wrap">
+        <div class="sec__head rise">
+          <p class="eyebrow">04 — Shipped work</p>
+          <h2 class="sec__title">On the <em>App Store</em></h2>
+          <p class="sec__sub">
+            Live listings, fetched from Apple on page load — names, icons, versions and
+            ratings come straight from the App Store, so this never goes stale. Hover a
+            device to see the real app.
+          </p>
+        </div>
+
+        <div class="filters rise" role="group" aria-label="Filter apps by framework">
+          <span class="filters__lbl">filter:</span>
+          <button class="chip" type="button" data-filter="all" aria-pressed="true">
+            all <span class="chip__n" data-count-for="all"></span>
+          </button>
+          <button class="chip" type="button" data-filter="SwiftUI" aria-pressed="false">
+            SwiftUI <span class="chip__n" data-count-for="SwiftUI"></span>
+          </button>
+          <button class="chip" type="button" data-filter="UIKit" aria-pressed="false">
+            UIKit <span class="chip__n" data-count-for="UIKit"></span>
+          </button>
+          <button class="chip" type="button" data-filter="Objective-C" aria-pressed="false">
+            Objective-C <span class="chip__n" data-count-for="Objective-C"></span>
+          </button>
+        </div>
+
+        <div class="apps" id="appsGrid" aria-live="polite"></div>
+        <p class="apps__empty" id="appsEmpty" hidden>No apps match that filter.</p>
+      </div>
+    </section>
+
+    <!-- ===================== AWARD ===================== -->
+    <section class="sec" id="award">
+      <div class="wrap">
+        <div class="sec__head rise">
+          <p class="eyebrow">05 — Key achievement</p>
+          <h2 class="sec__title">Recognition</h2>
+        </div>
+
+        <div class="award rise" style="--d:60ms">
+          <div class="award__medal" aria-hidden="true">🏆</div>
+          <div>
+            <h3 class="award__name">Bright Beginner Award</h3>
+            <p class="award__org">UNIKWORK</p>
+            <p class="award__txt">
+              Recognized for independently designing and developing a complete iOS
+              application from scratch using <b>Objective-C</b>, despite having no prior
+              experience with the language. Learned Objective-C and delivered a fully
+              functional, production-ready app <b>within one month</b>, exceeding
+              expectations.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== EDUCATION ===================== -->
+    <section class="sec" id="education">
+      <div class="wrap">
+        <div class="sec__head rise">
+          <p class="eyebrow">06 — Education</p>
+          <h2 class="sec__title">Academic <em>background</em></h2>
+        </div>
+
+        <div class="edu">
+          <div class="edu__card rise">
+            <p class="edu__when">Feb 2020 → Apr 2024</p>
+            <h3 class="edu__deg">Bachelor of Computer Engineering</h3>
+            <p class="edu__school">GH Patel College of Engineering and Technology</p>
+            <p class="edu__where">Anand, India</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== CONTACT ===================== -->
+  <section class="contact" id="contact">
+    <div class="contact__in wrap">
+      <h2 class="contact__title rise">
+        Let&rsquo;s ship your next<br><b>iOS app</b>.
+      </h2>
+      <p class="contact__sub rise" style="--d:60ms">
+        Open to iOS engineering roles and freelance builds — from a fresh Xcode project
+        through App Store review.
+      </p>
+      <div class="contact__actions rise" style="--d:120ms">
+        <a class="btn btn--primary" href="mailto:darshan535347@gmail.com">
+          darshan535347@gmail.com
+        </a>
+        <a class="btn btn--ghost" href="DARSHAN_RESUME.pdf" download>Download résumé</a>
+      </div>
+      <p class="contact__links rise" style="--d:180ms">
+        <a href="https://www.linkedin.com/in/darshan-anghan4442" target="_blank"
+          rel="noopener">LinkedIn ↗</a>
+        <a href="mailto:darshan535347@gmail.com">Email</a>
+      </p>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <div class="foot__in wrap">
+      <span>© <span id="year">2026</span> Darshan Anghan — built from scratch, no frameworks.</span>
+      <span>Surat, Gujarat, India · 394101</span>
+    </div>
+  </footer>
+
+  <!-- Command palette -->
+  <div class="cmdk" id="cmdk" role="dialog" aria-modal="true" aria-label="Jump to section" hidden>
+    <div class="cmdk__panel">
+      <div class="cmdk__field">
+        <input class="cmdk__input" id="cmdkInput" type="text" placeholder="Jump to a section…"
+          autocomplete="off" spellcheck="false" aria-controls="cmdkList" role="combobox"
+          aria-expanded="true">
+      </div>
+      <ul class="cmdk__list" id="cmdkList" role="listbox" aria-label="Results"></ul>
+      <div class="cmdk__foot">
+        <span>↑↓ navigate</span><span>↵ open</span><span>esc close</span>
+      </div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+
+</html>

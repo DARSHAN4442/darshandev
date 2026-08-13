@@ -670,8 +670,7 @@
 
       phone.appendChild(el('span', 'phone__hint', 'tap to preview'));
 
-      phone.addEventListener('click', function (e) {
-        e.preventDefault();
+      function toggle() {
         var ref = cards[card.dataset.id];
         if (ref) ref.prime();
         // One open at a time, so only one strip animates.
@@ -679,6 +678,26 @@
           if (other !== card) other.classList.remove('is-showing');
         });
         card.classList.toggle('is-showing');
+      }
+
+      /* Driven from pointer events rather than `click`: touch browsers only
+         synthesize clicks on elements they consider interactive, and a plain
+         styled <div> is not one — the tap never arrived. Tracking the pointer
+         also lets a scroll that starts on a device be told apart from a tap. */
+      var x0 = 0, y0 = 0, dragged = false;
+
+      phone.addEventListener('pointerdown', function (e) {
+        x0 = e.clientX; y0 = e.clientY; dragged = false;
+      });
+      phone.addEventListener('pointermove', function (e) {
+        if (Math.abs(e.clientX - x0) > 10 || Math.abs(e.clientY - y0) > 10) {
+          dragged = true;
+        }
+      });
+      phone.addEventListener('pointerup', function (e) {
+        if (dragged) return;
+        e.preventDefault();
+        toggle();
       });
     });
   }

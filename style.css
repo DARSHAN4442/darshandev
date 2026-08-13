@@ -1130,6 +1130,13 @@ img { max-width: 100%; display: block; }
    .is-showing be the only thing that opens a card. The .is-showing rules
    above outrank these, so an open card stays open. */
 @media (hover: none) {
+  /* Signals "tappable" — and Safari uses it to decide an element is
+     interactive at all. Also kills the grey iOS tap flash on the bezel. */
+  .app.has-shots .phone {
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
   .app:hover .phone { transform: none; }
   .app:hover .phone__glare { opacity: 0.85; }
   .app:hover .scr__shot { opacity: 0; }

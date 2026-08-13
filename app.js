@@ -567,6 +567,15 @@
      -50% keyframe lands on a frame identical to the start and the loop is
      seamless. Pace it by count so a 5-shot app doesn't race a 2-shot one. */
   function buildStrip(ref) {
+    /* refreshLive re-paints every card, but the screenshot list is usually
+       identical to the baked one. Rebuilding then would discard frames that
+       have already been primed and leave the strip permanently blank, since
+       the images' onload callbacks have long since fired against the old
+       nodes. Only rebuild when the list actually changed. */
+    var key = ref.shots.join('|');
+    if (ref.stripKey === key) return;
+    ref.stripKey = key;
+
     ref.strip.textContent = '';
     ref.primed = false;
     if (!ref.shots.length) return;
@@ -643,27 +652,35 @@
     });
     grid.appendChild(frag);
     updateFilterCounts(list);
-    initTouchPriming();
+    initTouchReveal();
   }
 
-  /* On touch there is no hover to trigger the reveal, so the CSS shows the
-     strips by default — which means nothing would ever prime them. Load each
-     card's screenshots as it approaches the viewport instead. */
-  function initTouchPriming() {
+  /* On touch there is no hover, so tapping a device toggles its screenshots.
+     Loading them up front instead would mean pulling ~40 images over a phone
+     connection that nobody asked for. */
+  function initTouchReveal() {
     if (!window.matchMedia('(hover: none)').matches) return;
-    if (!('IntersectionObserver' in window)) {
-      Object.keys(cards).forEach(function (id) { cards[id].prime(); });
-      return;
-    }
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (!entry.isIntersecting) return;
-        io.unobserve(entry.target);
-        var ref = cards[entry.target.dataset.id];
+
+    $$('#appsGrid .app.has-shots').forEach(function (card) {
+      var phone = $('.phone', card);
+      // Runs again after the live refresh, in case a card only gained
+      // screenshots then — bind each device exactly once.
+      if (!phone || card.dataset.tapBound) return;
+      card.dataset.tapBound = '1';
+
+      phone.appendChild(el('span', 'phone__hint', 'tap to preview'));
+
+      phone.addEventListener('click', function (e) {
+        e.preventDefault();
+        var ref = cards[card.dataset.id];
         if (ref) ref.prime();
+        // One open at a time, so only one strip animates.
+        $$('#appsGrid .app.is-showing').forEach(function (other) {
+          if (other !== card) other.classList.remove('is-showing');
+        });
+        card.classList.toggle('is-showing');
       });
-    }, { rootMargin: '250px 0px' });
-    $$('#appsGrid .app').forEach(function (c) { io.observe(c); });
+    });
   }
 
   function updateFilterCounts(list) {
@@ -731,6 +748,8 @@
       } else if (count) {
         count.textContent = String(list.length);
       }
+
+      initTouchReveal();   // catch any card that only gained shots just now
     });
   }
 

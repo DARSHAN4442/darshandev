@@ -1116,14 +1116,47 @@ img { max-width: 100%; display: block; }
   animation: shotScroll var(--dur, 13s) linear infinite;
 }
 
-/* Touch devices have no hover, so the reveal would never fire. Show the strip
-   and run it by default there instead. */
+/* Touch devices have no hover, so JS toggles this class on tap instead. The
+   icon screen stays the default everywhere — it is the app's identity, and
+   auto-covering it left blank screens wherever the shots hadn't loaded. */
+.app.is-showing .scr__shot { opacity: 1; }
+.app.is-showing .scr__strip { animation: shotScroll var(--dur, 13s) linear infinite; }
+.app.is-showing .scr__status { opacity: 0; }
+.app.is-showing .phone__glare { opacity: 0.16; }
+
+/* iOS Safari leaves :hover stuck on whatever you last tapped, which would
+   fight the tap toggle — a card could open from hover and then refuse to
+   close. Where there is no true hover, neutralise the hover reveal and let
+   .is-showing be the only thing that opens a card. The .is-showing rules
+   above outrank these, so an open card stays open. */
 @media (hover: none) {
-  .app.has-shots .scr__shot { opacity: 1; }
-  .app.has-shots .scr__strip { animation: shotScroll var(--dur, 13s) linear infinite; }
-  .app.has-shots .scr__status { opacity: 0; }
-  .app.has-shots .phone__glare { opacity: 0.16; }
+  .app:hover .phone { transform: none; }
+  .app:hover .phone__glare { opacity: 0.85; }
+  .app:hover .scr__shot { opacity: 0; }
+  .app:hover .scr__strip { animation: none; }
+  .app:hover .scr__status { opacity: 1; }
 }
+
+/* Tap affordance — only rendered on touch, and only while the icon shows. */
+.phone__hint {
+  position: absolute;
+  z-index: 7;
+  top: 8.5%;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 3px 9px;
+  border-radius: 100px;
+  background: rgba(6, 7, 10, 0.72);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  font: 500 9px/1 var(--mono);
+  color: rgba(255, 255, 255, 0.8);
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+  transition: opacity 0.3s var(--ease);
+}
+.app.is-showing .phone__hint { opacity: 0; }
 
 /* Framework badge on the bezel */
 .phone__badge {

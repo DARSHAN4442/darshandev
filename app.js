@@ -27,6 +27,58 @@
 
   $('#year').textContent = String(new Date().getFullYear());
 
+  /* ------------------------------------------------------- 1a. diagnostics */
+  /* Load the page with #debug to get an on-screen readout. There is no way to
+     see a phone's console from here, so this is how a device reports back. */
+  var DEBUG = window.location.hash === '#debug';
+  var dbgEvents = [];
+  var dbgError = '';
+
+  window.addEventListener('error', function (e) {
+    dbgError = (e.message || 'error') + ' @' + (e.filename || '').split('/').pop() + ':' + e.lineno;
+    dbgRender();
+  });
+
+  function dbgRender() {
+    if (!DEBUG) return;
+    var box = $('#dbg');
+    if (!box) {
+      box = el('div');
+      box.id = 'dbg';
+      box.setAttribute('style', 'position:fixed;left:6px;right:6px;bottom:6px;z-index:999;'
+        + 'padding:9px 11px;border:1px solid #ff5b2e;border-radius:8px;'
+        + 'background:rgba(5,6,10,.94);color:#e7eaf0;font:400 10px/1.5 monospace;'
+        + 'white-space:pre-wrap;max-height:44vh;overflow:auto');
+      document.body.appendChild(box);
+    }
+    var open = $('#appsGrid .app.is-showing');
+    var strip = open && open.querySelector('.scr__strip');
+    box.textContent = [
+      'vw=' + window.innerWidth + ' dpr=' + (window.devicePixelRatio || 1),
+      'hover:none=' + window.matchMedia('(hover: none)').matches
+        + '  pointer:coarse=' + window.matchMedia('(pointer: coarse)').matches,
+      'cards=' + $$('#appsGrid .app').length
+        + ' hasShots=' + $$('#appsGrid .app.has-shots').length
+        + ' hints=' + $$('.phone__hint').length
+        + ' bound=' + $$('#appsGrid .app[data-tap-bound]').length,
+      'open=' + (open ? open.dataset.id : 'none')
+        + (strip ? ' framesPainted=' + $$('.scr__frame', strip).filter(function (f) {
+          return f.style.backgroundImage;
+        }).length + '/' + strip.children.length
+          + ' framePx=' + Math.round(strip.children[0].getBoundingClientRect().width)
+          + ' shotOpacity=' + getComputedStyle(open.querySelector('.scr__shot')).opacity
+          : ''),
+      'events: ' + (dbgEvents.join(' ') || '(none yet — tap a device)'),
+      dbgError ? 'ERROR: ' + dbgError : 'no js errors'
+    ].join('\n');
+  }
+
+  function dbgTap(label) {
+    dbgEvents.push(label);
+    if (dbgEvents.length > 5) dbgEvents.shift();
+    dbgRender();
+  }
+
   /* ------------------------------------------------- 1b. experience clock */
   /* Single source of truth for "how long has Darshan been doing this".
      Everything on the page that quotes a duration derives from this date, so
@@ -558,6 +610,13 @@
             ref.shot.style.backgroundImage = 'url("' + src + '")';
             ref.shot.style.backgroundSize = 'cover';
             ref.shot.style.backgroundPosition = 'center top';
+            /* Only now is there anything worth showing. Until this lands the
+               icon stays put, so a tap on a slow connection never uncovers a
+               black rectangle for the seconds the images take to arrive. */
+            ref.card.classList.add('shots-ready');
+            var h = ref.card.querySelector('.phone__hint');
+            if (h) h.textContent = 'tap to preview';
+            dbgRender();
           }
         };
         img.src = src;
@@ -586,6 +645,7 @@
 
     ref.strip.textContent = '';
     ref.primed = false;
+    ref.card.classList.remove('shots-ready');
     if (!ref.shots.length) return;
 
     var frames = ref.shots.concat(ref.shots);
@@ -698,14 +758,34 @@
         $$('#appsGrid .app.is-showing').forEach(function (other) {
           if (other !== card) other.classList.remove('is-showing');
         });
-        card.classList.toggle('is-showing');
+        var opening = card.classList.toggle('is-showing');
+        var hint = card.querySelector('.phone__hint');
+        if (hint && opening && !card.classList.contains('shots-ready')) {
+          hint.textContent = 'loading…';
+        }
+        dbgRender();
       }
 
       /* Driven from pointer events rather than `click`: touch browsers only
          synthesize clicks on elements they consider interactive, and a plain
          styled <div> is not one — the tap never arrived. Tracking the pointer
          also lets a scroll that starts on a device be told apart from a tap. */
-      var x0 = 0, y0 = 0, dragged = false;
+      var x0 = 0, y0 = 0, dragged = false, lastFire = 0;
+
+      /* Both paths are wired because either can go missing: iOS turns a touch
+         into `pointercancel` the moment it suspects a scroll, and some touch
+         browsers never synthesize `click` on a non-interactive element. The
+         timestamp collapses the pair when both do arrive. */
+      function attemptToggle(e, via) {
+        dbgTap(via + (e.pointerType ? '/' + e.pointerType : ''));
+        // A real pointer on a hover-capable machine already reveals on hover.
+        var touched = e.pointerType === 'touch' || e.pointerType === 'pen';
+        if (!touched && window.matchMedia('(hover: hover)').matches) return;
+        var now = Date.now();
+        if (now - lastFire < 500) return;
+        lastFire = now;
+        toggle();
+      }
 
       phone.addEventListener('pointerdown', function (e) {
         x0 = e.clientX; y0 = e.clientY; dragged = false;
@@ -717,13 +797,15 @@
       });
       phone.addEventListener('pointerup', function (e) {
         if (dragged) return;
-        // A real mouse on a hover-capable machine already reveals on hover —
-        // let it, so a stray click doesn't leave a card stuck open.
-        if (e.pointerType === 'mouse' && window.matchMedia('(hover: hover)').matches) {
-          return;
-        }
+        attemptToggle(e, 'up');
+      });
+      phone.addEventListener('click', function (e) {
         e.preventDefault();
-        toggle();
+        attemptToggle(e, 'click');
+      });
+      phone.addEventListener('touchend', function (e) {
+        if (dragged) return;
+        attemptToggle({ pointerType: 'touch' }, 'touchend');
       });
     });
   }
@@ -1064,6 +1146,7 @@
     initHero();
     refreshLive(snapshot);
     runBoot();
+    dbgRender();
   }
 
   if (document.readyState === 'loading') {

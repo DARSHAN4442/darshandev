@@ -1119,10 +1119,13 @@ img { max-width: 100%; display: block; }
 /* Touch devices have no hover, so JS toggles this class on tap instead. The
    icon screen stays the default everywhere — it is the app's identity, and
    auto-covering it left blank screens wherever the shots hadn't loaded. */
-.app.is-showing .scr__shot { opacity: 1; }
+/* Reveal waits on shots-ready — set when the first screenshot has actually
+   decoded. Without it a tap uncovers a black rectangle for however many
+   seconds the images need on a phone connection. */
+.app.is-showing.shots-ready .scr__shot { opacity: 1; }
 .app.is-showing .scr__strip { animation: shotScroll var(--dur, 13s) linear infinite; }
-.app.is-showing .scr__status { opacity: 0; }
-.app.is-showing .phone__glare { opacity: 0.16; }
+.app.is-showing.shots-ready .scr__status { opacity: 0; }
+.app.is-showing.shots-ready .phone__glare { opacity: 0.16; }
 
 /* iOS Safari leaves :hover stuck on whatever you last tapped, which would
    fight the tap toggle — a card could open from hover and then refuse to
@@ -1163,7 +1166,7 @@ img { max-width: 100%; display: block; }
   white-space: nowrap;
   transition: opacity 0.3s var(--ease);
 }
-.app.is-showing .phone__hint { opacity: 0; }
+.app.is-showing.shots-ready .phone__hint { opacity: 0; }
 /* Only meaningful where tapping is the way in. A media query is used rather
    than a load-time JS check because hover capability can change (attach a
    keyboard to an iPad) and this re-evaluates on the fly. */

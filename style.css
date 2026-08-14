@@ -1164,6 +1164,12 @@ img { max-width: 100%; display: block; }
   transition: opacity 0.3s var(--ease);
 }
 .app.is-showing .phone__hint { opacity: 0; }
+/* Only meaningful where tapping is the way in. A media query is used rather
+   than a load-time JS check because hover capability can change (attach a
+   keyboard to an iPad) and this re-evaluates on the fly. */
+@media (hover: hover) {
+  .phone__hint { display: none; }
+}
 
 /* Framework badge on the bezel */
 .phone__badge {

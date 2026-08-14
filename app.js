@@ -542,7 +542,7 @@
       var ref = cards[app.id];
       if (ref.primed || !ref.shots.length) return;
       ref.primed = true;
-      ref.shots.forEach(function (src) {
+      ref.shots.forEach(function (src, i) {
         var img = new Image();
         img.onload = function () {
           // One source fills two frames — the strip is the set, doubled.
@@ -551,6 +551,14 @@
               frame.style.backgroundImage = 'url("' + src + '")';
             }
           });
+          // Backstop: paint the first shot on the clipping layer too, so a
+          // browser that mis-sizes the flex track still shows a screenshot
+          // instead of a black rectangle.
+          if (i === 0) {
+            ref.shot.style.backgroundImage = 'url("' + src + '")';
+            ref.shot.style.backgroundSize = 'cover';
+            ref.shot.style.backgroundPosition = 'center top';
+          }
         };
         img.src = src;
       });
@@ -584,8 +592,16 @@
     ref.strip.style.setProperty('--n', String(frames.length));
     ref.strip.style.setProperty('--dur', (ref.shots.length * 2.6).toFixed(1) + 's');
 
+    /* Size the track with plain percentages rather than leaning on the
+       stylesheet's calc(100% / var(--n)). WebKit has long-standing trouble
+       resolving a calc() flex-basis that references a custom property, and
+       when it gives up the frames collapse to zero width — the strip is then
+       "open" but shows nothing. Inline values sidestep that entirely. */
+    ref.strip.style.width = (frames.length * 100) + '%';
+
     frames.forEach(function (src) {
       var frame = el('div', 'scr__frame');
+      frame.style.flex = '0 0 ' + (100 / frames.length) + '%';
       frame.setAttribute('data-src', src);
       ref.strip.appendChild(frame);
     });
@@ -652,15 +668,20 @@
     });
     grid.appendChild(frag);
     updateFilterCounts(list);
-    initTouchReveal();
+    initTapReveal();
   }
 
   /* On touch there is no hover, so tapping a device toggles its screenshots.
      Loading them up front instead would mean pulling ~40 images over a phone
-     connection that nobody asked for. */
-  function initTouchReveal() {
-    if (!window.matchMedia('(hover: none)').matches) return;
+     connection that nobody asked for.
 
+     Handlers go on every card rather than behind a load-time media check: a
+     device's hover capability is not fixed (an iPad gains a pointer the moment
+     a keyboard is attached, and some browsers report it wrongly on first
+     paint). Whether a given interaction should toggle is decided per event
+     from its pointerType, and the hint is hidden by a media query, which
+     re-evaluates live. */
+  function initTapReveal() {
     $$('#appsGrid .app.has-shots').forEach(function (card) {
       var phone = $('.phone', card);
       // Runs again after the live refresh, in case a card only gained
@@ -696,6 +717,11 @@
       });
       phone.addEventListener('pointerup', function (e) {
         if (dragged) return;
+        // A real mouse on a hover-capable machine already reveals on hover —
+        // let it, so a stray click doesn't leave a card stuck open.
+        if (e.pointerType === 'mouse' && window.matchMedia('(hover: hover)').matches) {
+          return;
+        }
         e.preventDefault();
         toggle();
       });
@@ -768,7 +794,7 @@
         count.textContent = String(list.length);
       }
 
-      initTouchReveal();   // catch any card that only gained shots just now
+      initTapReveal();   // catch any card that only gained shots just now
     });
   }
 

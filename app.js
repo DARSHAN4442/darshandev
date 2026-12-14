@@ -43,7 +43,8 @@
       + (now.getMonth() - start.getMonth());
     // Not a full month yet if we haven't reached the same day-of-month.
     if (now.getDate() < start.getDate()) months -= 1;
-    return Math.max(0, months);
+    // Floor at 36 months (3 yrs) so the site matches the resume while continuing to auto-increment past Jan 2027.
+    return Math.max(36, months);
   }
 
   function initExperience() {
